@@ -1,11 +1,11 @@
 var DATA = {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "summary": {
-    "total": 386,
-    "phone": 270,
-    "watch": 56,
-    "ipad": 30,
-    "mac": 30
+    "total": 388,
+    "phone": 273,
+    "watch": 55,
+    "ipad": 31,
+    "mac": 29
   },
   "phone": [
     {
@@ -39,7 +39,7 @@ var DATA = {
     {
       "series": "iPhone 18 Pro Max",
       "variant": "勃艮第酒红色 256GB 标准版",
-      "qty": 12,
+      "qty": 22,
       "status": "green",
       "tag": "注意库龄"
     },
@@ -53,7 +53,7 @@ var DATA = {
     {
       "series": "iPhone 18 Pro Max",
       "variant": "勃艮第酒红色 512GB 标准版",
-      "qty": 10,
+      "qty": 9,
       "status": "green",
       "tag": ""
     },
@@ -69,7 +69,7 @@ var DATA = {
       "variant": "银色 256GB 标准版",
       "qty": 32,
       "status": "green",
-      "tag": ""
+      "tag": "注意库龄"
     },
     {
       "series": "iPhone 18 Pro Max",
@@ -81,7 +81,7 @@ var DATA = {
     {
       "series": "iPhone 18 Pro Max",
       "variant": "银色 512GB 标准版",
-      "qty": 9,
+      "qty": 8,
       "status": "green",
       "tag": ""
     },
@@ -116,7 +116,7 @@ var DATA = {
     {
       "series": "iPhone 18 Pro",
       "variant": "冰川蓝色 512GB 标准版",
-      "qty": 8,
+      "qty": 7,
       "status": "green",
       "tag": "注意库龄"
     },
@@ -186,9 +186,9 @@ var DATA = {
     {
       "series": "iPhone 17",
       "variant": "青雾蓝色 256GB 标准版",
-      "qty": 3,
-      "status": "orange",
-      "tag": "注意库龄"
+      "qty": 2,
+      "status": "red",
+      "tag": "控货"
     },
     {
       "series": "iPhone 17",
@@ -214,9 +214,9 @@ var DATA = {
     {
       "series": "iPhone 17 Pro",
       "variant": "深蓝色 256GB 标准版",
-      "qty": 2,
-      "status": "red",
-      "tag": "控货"
+      "qty": 3,
+      "status": "orange",
+      "tag": "注意库龄"
     },
     {
       "series": "iPhone 17 Pro",
@@ -270,15 +270,15 @@ var DATA = {
     {
       "series": "iPhone Duo",
       "variant": "星光白色 256GB 标准版",
-      "qty": 3,
-      "status": "orange",
-      "tag": ""
+      "qty": 1,
+      "status": "red",
+      "tag": "控货"
     },
     {
       "series": "iPhone Duo",
       "variant": "星光白色 512GB 标准版",
-      "qty": 7,
-      "status": "green",
+      "qty": 5,
+      "status": "orange",
       "tag": ""
     }
   ],
@@ -302,7 +302,7 @@ var DATA = {
       "variant": "深古铜色 运动型表带 M/L 46毫米",
       "qty": 4,
       "status": "orange",
-      "tag": ""
+      "tag": "注意库龄"
     },
     {
       "series": "Apple Watch Series 12 GPS版",
@@ -314,13 +314,6 @@ var DATA = {
     {
       "series": "Apple Watch Series 12 GPS版",
       "variant": "深空灰色 运动型表带 M/L 46毫米",
-      "qty": 3,
-      "status": "orange",
-      "tag": "注意库龄"
-    },
-    {
-      "series": "Apple Watch Series 12 GPS版",
-      "variant": "深空灰色 运动型表带 S/M 42毫米",
       "qty": 1,
       "status": "red",
       "tag": "控货"
@@ -328,7 +321,7 @@ var DATA = {
     {
       "series": "Apple Watch Series 12 GPS版",
       "variant": "深空灰色 运动型表带 S/M 46毫米",
-      "qty": 1,
+      "qty": 2,
       "status": "red",
       "tag": "控货"
     },
@@ -418,6 +411,13 @@ var DATA = {
     },
     {
       "series": "Apple Watch SE 3 蜂窝版",
+      "variant": "午夜色 运动型表带 M/L 44毫米",
+      "qty": 1,
+      "status": "red",
+      "tag": "控货"
+    },
+    {
+      "series": "Apple Watch SE 3 蜂窝版",
       "variant": "星光色 运动型表带 S/M 40毫米",
       "qty": 1,
       "status": "red",
@@ -440,6 +440,13 @@ var DATA = {
   ],
   "ipad": [
     {
+      "series": "iPad mini",
+      "variant": "星光色 128GB 标准玻璃版",
+      "qty": 1,
+      "status": "red",
+      "tag": "控货"
+    },
+    {
       "series": "iPad 第11代",
       "variant": "粉色 128GB 标准版",
       "qty": 4,
@@ -456,7 +463,7 @@ var DATA = {
     {
       "series": "iPad 第11代",
       "variant": "蓝色 128GB 标准版",
-      "qty": 2,
+      "qty": 1,
       "status": "red",
       "tag": "控货"
     },
@@ -477,9 +484,9 @@ var DATA = {
     {
       "series": "iPad 第11代",
       "variant": "银色 256GB 标准版",
-      "qty": 1,
-      "status": "red",
-      "tag": "控货"
+      "qty": 3,
+      "status": "orange",
+      "tag": ""
     },
     {
       "series": "iPad 第11代",
@@ -506,13 +513,6 @@ var DATA = {
       "series": "iPad Pro 11英寸",
       "variant": "银色 256GB 标准玻璃版",
       "qty": 2,
-      "status": "red",
-      "tag": "控货"
-    },
-    {
-      "series": "iPad Air",
-      "variant": "星光色 128GB 标准版",
-      "qty": 1,
       "status": "red",
       "tag": "控货"
     },
@@ -585,13 +585,6 @@ var DATA = {
       "series": "MacBook Air 13.6英寸",
       "variant": "银色 16GB+1TB 标准版",
       "qty": 2,
-      "status": "red",
-      "tag": "控货"
-    },
-    {
-      "series": "MacBook Air 13.6英寸",
-      "variant": "银色 16GB+512GB 标准版",
-      "qty": 1,
       "status": "red",
       "tag": "控货"
     },
@@ -717,44 +710,44 @@ var DATA = {
     },
     {
       "model": "iPhone 18 Pro Max",
-      "variant": "勃艮第酒红色 256GB 标准版",
-      "qty": 12,
+      "variant": "勃艮第酒红色 512GB 标准版",
+      "qty": 9,
       "col": "#1E8E3E"
     },
     {
       "model": "iPhone 18 Pro Max",
-      "variant": "勃艮第酒红色 512GB 标准版",
-      "qty": 10,
-      "col": "#8E44AD"
-    },
-    {
-      "model": "iPhone 18 Pro Max",
       "variant": "银色 512GB 标准版",
-      "qty": 9,
-      "col": "#E37400"
+      "qty": 8,
+      "col": "#8E44AD"
     },
     {
       "model": "iPhone 18 Pro",
       "variant": "冰川蓝色 256GB 标准版",
       "qty": 13,
-      "col": "#D93025"
+      "col": "#E37400"
     },
     {
       "model": "iPhone 18 Pro",
       "variant": "冰川蓝色 512GB 标准版",
-      "qty": 8,
-      "col": "#00897B"
+      "qty": 7,
+      "col": "#D93025"
     },
     {
       "model": "iPhone 18 Pro",
       "variant": "勃艮第酒红色 512GB 标准版",
       "qty": 8,
-      "col": "#3949AB"
+      "col": "#00897B"
     },
     {
       "model": "iPhone 18 Pro",
       "variant": "银色 256GB 标准版",
       "qty": 14,
+      "col": "#3949AB"
+    },
+    {
+      "model": "iPhone 18 Pro",
+      "variant": "银色 512GB 标准版",
+      "qty": 6,
       "col": "#F4511E"
     }
   ],
