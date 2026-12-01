@@ -1,10 +1,10 @@
 var DATA = {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "summary": {
-    "total": 388,
-    "phone": 273,
-    "watch": 55,
-    "ipad": 31,
+    "total": 381,
+    "phone": 266,
+    "watch": 54,
+    "ipad": 32,
     "mac": 29
   },
   "phone": [
@@ -18,14 +18,14 @@ var DATA = {
     {
       "series": "iPhone 18 Pro Max",
       "variant": "冰川蓝色 256GB 标准版",
-      "qty": 5,
+      "qty": 3,
       "status": "orange",
       "tag": "注意库龄"
     },
     {
       "series": "iPhone 18 Pro Max",
       "variant": "冰川蓝色 512GB 标准版",
-      "qty": 8,
+      "qty": 6,
       "status": "green",
       "tag": ""
     },
@@ -151,8 +151,8 @@ var DATA = {
     {
       "series": "iPhone 18 Pro",
       "variant": "银色 512GB 标准版",
-      "qty": 6,
-      "status": "green",
+      "qty": 5,
+      "status": "orange",
       "tag": "注意库龄"
     },
     {
@@ -200,7 +200,7 @@ var DATA = {
     {
       "series": "iPhone 17",
       "variant": "黑色 512GB 标准版",
-      "qty": 2,
+      "qty": 1,
       "status": "red",
       "tag": "控货"
     },
@@ -270,14 +270,14 @@ var DATA = {
     {
       "series": "iPhone Duo",
       "variant": "星光白色 256GB 标准版",
-      "qty": 1,
+      "qty": 2,
       "status": "red",
       "tag": "控货"
     },
     {
       "series": "iPhone Duo",
       "variant": "星光白色 512GB 标准版",
-      "qty": 5,
+      "qty": 3,
       "status": "orange",
       "tag": ""
     }
@@ -299,17 +299,17 @@ var DATA = {
     },
     {
       "series": "Apple Watch Series 12 GPS版",
+      "variant": "浅金色 运动型表带 S/M 46毫米",
+      "qty": 1,
+      "status": "red",
+      "tag": "控货"
+    },
+    {
+      "series": "Apple Watch Series 12 GPS版",
       "variant": "深古铜色 运动型表带 M/L 46毫米",
       "qty": 4,
       "status": "orange",
       "tag": "注意库龄"
-    },
-    {
-      "series": "Apple Watch Series 12 GPS版",
-      "variant": "深古铜色 运动型表带 S/M 42毫米",
-      "qty": 1,
-      "status": "red",
-      "tag": "控货"
     },
     {
       "series": "Apple Watch Series 12 GPS版",
@@ -403,13 +403,6 @@ var DATA = {
       "tag": ""
     },
     {
-      "series": "Apple Watch SE 3 GPS版",
-      "variant": "星光色 运动型表带 S/M 40毫米",
-      "qty": 1,
-      "status": "red",
-      "tag": "控货"
-    },
-    {
       "series": "Apple Watch SE 3 蜂窝版",
       "variant": "午夜色 运动型表带 M/L 44毫米",
       "qty": 1,
@@ -463,7 +456,7 @@ var DATA = {
     {
       "series": "iPad 第11代",
       "variant": "蓝色 128GB 标准版",
-      "qty": 1,
+      "qty": 2,
       "status": "red",
       "tag": "控货"
     },
@@ -705,7 +698,7 @@ var DATA = {
     {
       "model": "iPhone 18 Pro Max",
       "variant": "冰川蓝色 512GB 标准版",
-      "qty": 8,
+      "qty": 6,
       "col": "#0051D4"
     },
     {
@@ -746,8 +739,8 @@ var DATA = {
     },
     {
       "model": "iPhone 18 Pro",
-      "variant": "银色 512GB 标准版",
-      "qty": 6,
+      "variant": "黑色 512GB 标准版",
+      "qty": 7,
       "col": "#F4511E"
     }
   ],
