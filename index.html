@@ -5,717 +5,703 @@
 <title>珠海环宇城 · 库存看板 2026-12-13</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif;background:#ffffff;color:#1d1d1f;min-height:100vh}
-.header{background:linear-gradient(135deg,#0071e3,#0056b3);padding:22px 20px 18px;text-align:center}
-.header h1{font-size:21px;font-weight:700;color:#fff}
-.header .meta{margin-top:7px;font-size:12px;color:rgba(255,255,255,.85)}
-.header .badge{display:inline-block;margin-top:10px;background:#fff;color:#0071e3;padding:4px 16px;border-radius:20px;font-size:13px;font-weight:600}
-.tabs{display:flex;overflow-x:auto;gap:8px;padding:14px 16px 0;background:#f5f5f7;border-bottom:1px solid #e5e5ea}
-.tab{flex-shrink:0;padding:8px 16px;border-radius:8px 8px 0 0;font-size:13px;cursor:pointer;background:#fff;color:#6e6e73;border:1px solid #e5e5ea;border-bottom:none;transition:.2s}
-.tab.active{background:#0071e3;color:#fff;border-color:#0071e3}
-.tab-content{display:none;padding:14px}
+:root{--bg:#f5f6f8;--card:#fff;--line:#e8eaed;--t1:#1a1a1a;--t2:#86868b;--accent:#0071e3;--green:#34c759;--orange:#ff9f0a;--red:#ff3b30}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 40px}
+.header{text-align:center;padding:4px 0 24px}
+.header h1{font-size:22px;font-weight:700;letter-spacing:-.3px}
+.header .sub{margin-top:6px;font-size:12px;color:var(--t2)}
+.hero{margin-top:20px}
+.hero .n{font-size:46px;font-weight:800;color:var(--accent);line-height:1;letter-spacing:-1.5px}
+.hero .l{font-size:12px;color:var(--t2);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 8px}
+.stat .n{font-size:22px;font-weight:700}
+.stat .l{font-size:11px;color:var(--t2);margin-top:4px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tab{flex-shrink:0;padding:12px 2px;font-size:13px;color:var(--t2);border-bottom:2px solid transparent;cursor:pointer;transition:.2s;white-space:nowrap}
+.tab:hover{color:var(--t1)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.tab-content{display:none}
 .tab-content.active{display:block}
-.highlight{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
-@media(max-width:700px){.highlight{grid-template-columns:1fr}}
-.highlight-box{border-radius:12px;padding:14px;border-left:4px solid}
-.hbox-blue{background:#f2f9f4;border-color:#34c759}
-.hbox-red{background:#fff8ef;border-color:#ff9f0a}
-.hbox-blue h3{color:#1b7a3d;font-size:14px;font-weight:700;margin-bottom:10px}
-.hbox-red h3{color:#b26b00;font-size:14px;font-weight:700;margin-bottom:10px}
-.footer{padding:16px;text-align:center;font-size:11px;color:#86868b;border-top:1px solid #e5e5ea;margin-top:8px}
+.hc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+@media(max-width:700px){.hc-grid{grid-template-columns:1fr}}
+.hc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;border-top:3px solid}
+.hc.push{border-top-color:var(--green)}
+.hc.warn{border-top-color:var(--orange)}
+.hc h3{font-size:13px;font-weight:700;margin-bottom:12px}
+.hc.push h3{color:#248a3d}
+.hc.warn h3{color:#b26b00}
+.hc .row{font-size:12px;color:var(--t1);margin-bottom:9px;line-height:1.55}
+.hc .row:last-child{margin-bottom:0}
+.hc .row.muted{color:var(--t2)}
+.q{font-weight:700;margin-left:4px}
+.hc.push .q{color:var(--accent)}
+.hc.warn .q{color:var(--red)}
+.m{color:var(--t2);font-size:11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card-head{padding:14px 18px;font-size:14px;font-weight:700;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.card-head .bar{display:inline-block;width:3px;height:14px;border-radius:2px;margin-right:9px;vertical-align:-2px}
+.card-head .cnt{font-size:11px;font-weight:600;color:var(--t2);background:var(--bg);padding:3px 10px;border-radius:10px}
+table{width:100%;border-collapse:collapse}
+.grow td{background:var(--bg);padding:8px 18px;font-size:12px;font-weight:700;color:var(--t1)}
+.grow td::before{content:'';display:inline-block;width:3px;height:11px;background:var(--accent);border-radius:2px;margin-right:9px;vertical-align:-1px}
+.drow{border-bottom:1px solid #f2f3f5}
+.drow:last-child{border-bottom:none}
+.drow:hover{background:#fafbfc}
+.drow td{padding:10px 18px}
+.drow .v{font-size:13px;color:var(--t1);width:44%}
+.drow .qc{text-align:center;width:16%}
+.qty{display:inline-block;padding:3px 9px;border-radius:10px;font-size:12px;font-weight:700}
+.drow .s{font-size:12px;width:26%;white-space:nowrap}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;margin-left:6px}
+.footer{text-align:center;font-size:11px;color:var(--t2);padding:26px 0 0}
 </style>
 </head>
 <body>
-<div class="header">
-  <h1>📦 珠海环宇城 Apple 授权专营店</h1>
-  <div class="meta">库存看板 · 更新于 2026-12-13</div>
-  <div class="badge">总库存 386 台</div>
-  <div style="margin-top:8px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
-    <span style="background:rgba(255,255,255,.92);color:#0051d4;padding:3px 12px;border-radius:12px;font-size:12px;font-weight:600">📱 手机 236</span>
-    <span style="background:rgba(255,255,255,.92);color:#7c3aed;padding:3px 12px;border-radius:12px;font-size:12px;font-weight:600">⌚ Watch 90</span>
-    <span style="background:rgba(255,255,255,.92);color:#b26b00;padding:3px 12px;border-radius:12px;font-size:12px;font-weight:600">🖥 iPad 29</span>
-    <span style="background:rgba(255,255,255,.92);color:#1b7a3d;padding:3px 12px;border-radius:12px;font-size:12px;font-weight:600">💻 Mac 31</span>
-  </div>
-</div>
-
-<div class="tabs">
-  <div class="tab active" onclick="showTab('phone')">📱 手机 (236)</div>
-  <div class="tab" onclick="showTab('watch')">⌚ 手表 (90)</div>
-  <div class="tab" onclick="showTab('ipad')">🖥 iPad (29)</div>
-  <div class="tab" onclick="showTab('mac')">💻 Mac (31)</div>
-  <div class="tab" onclick="showTab('summary')">⭐ 汇总</div>
-</div>
-
-<div class="tab-content active" id="tab-phone">
-  <div class="highlight">
-    <div class="highlight-box hbox-blue">
-      <h3>★ 主推 · 按销量</h3>
-      <div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 512GB 勃艮第酒红色 <span style="color:#0051D4;font-weight:700">22台</span><span style="color:#86868b;font-size:11px"> · 35天销37台 WOI3.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 256GB 勃艮第酒红色 <span style="color:#1E8E3E;font-weight:700">14台</span><span style="color:#86868b;font-size:11px"> · 35天销32台 WOI2.2</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 512GB 冰川蓝色 <span style="color:#8E44AD;font-weight:700">21台</span><span style="color:#86868b;font-size:11px"> · 35天销28台 WOI3.8</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 17 Pro 256GB 银色 <span style="color:#E37400;font-weight:700">9台</span><span style="color:#86868b;font-size:11px"> · 35天销27台 WOI1.7</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 512GB 银色 <span style="color:#D93025;font-weight:700">5台</span><span style="color:#86868b;font-size:11px"> · 35天销23台 WOI1.1</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· Series 12 GPS 42mm 浅金色 · 沙砾色  S/M <span style="color:#00897B;font-weight:700">39台</span><span style="color:#86868b;font-size:11px"> · 35天销19台 WOI10.3</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 17 256GB 白色 <span style="color:#3949AB;font-weight:700">5台</span><span style="color:#86868b;font-size:11px"> · 35天销18台 WOI1.4</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro 512GB 勃艮第酒红色 <span style="color:#F4511E;font-weight:700">14台</span><span style="color:#86868b;font-size:11px"> · 35天销13台 WOI5.4</span></div>
-    </div>
-    <div class="highlight-box hbox-red">
-      <h3>⚠️ 缺货 · 高销量低库存</h3>
-      <div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 17 256GB 黑色 <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销10台 WOI1.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 512GB 黑色 <span style="color:#c62828;font-weight:700">仅剩1台</span><span style="color:#a85c00;font-size:11px"> · 35天销5台 WOI1.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· Series 12 GPS 42mm 深空灰色 · 海军蓝色  S/M <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销7台 WOI1.4</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPad (11th Gen) 128GB 银色 <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销6台 WOI1.7</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· Series 12 GPS 42mm 黑色 · 黑色  S/M <span style="color:#c62828;font-weight:700">仅剩1台</span><span style="color:#a85c00;font-size:11px"> · 35天销4台 WOI1.2</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone Duo 512GB 夜空色 <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销5台 WOI2.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 17 256GB 薰衣草紫色 <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销5台 WOI2.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPad Mini 8 128GB 配标准玻璃 - 星光色 128GB 星光… <span style="color:#c62828;font-weight:700">仅剩1台</span><span style="color:#a85c00;font-size:11px"> · 35天销3台 WOI1.7</span></div>
+<div class="wrap">
+  <div class="header">
+    <h1>📦 珠海环宇城 Apple 授权专营店</h1>
+    <div class="sub">库存看板 · 更新于 2026-12-13</div>
+    <div class="hero"><div class="n">386</div><div class="l">总库存（台）</div></div>
+    <div class="stats">
+      <div class="stat"><div class="n">236</div><div class="l">📱 手机</div></div>
+      <div class="stat"><div class="n">90</div><div class="l">⌚ 手表</div></div>
+      <div class="stat"><div class="n">29</div><div class="l">🖥 iPad</div></div>
+      <div class="stat"><div class="n">31</div><div class="l">💻 Mac</div></div>
     </div>
   </div>
-  <div style="background:#fff;border-radius:12px;margin-bottom:14px;overflow:hidden;border:1px solid #e5e5ea;box-shadow:0 1px 3px rgba(0,0,0,.04)">
-  <div style="background:#0051D4;color:#fff;padding:12px 18px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:center">
-    📱 iPhone 手机 <span style="background:rgba(255,255,255,.2);padding:2px 10px;border-radius:12px;font-size:12px">236 台</span>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('phone')">📱 手机 (236)</div>
+    <div class="tab" onclick="showTab('watch')">⌚ 手表 (90)</div>
+    <div class="tab" onclick="showTab('ipad')">🖥 iPad (29)</div>
+    <div class="tab" onclick="showTab('mac')">💻 Mac (31)</div>
+    <div class="tab" onclick="showTab('summary')">⭐ 汇总</div>
   </div>
-  <table style="width:100%;border-collapse:collapse"><tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">iPhone 18 Pro</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 勃艮第酒红色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#e3f7ea;color:#1b7a3d">44台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#34c759">● 充足</span></td>
+
+  <div class="tab-content active" id="tab-phone">
+    <div class="hc-grid">
+    <div class="hc push"><h3>★ 主推 · 按销量</h3><div class="row">· iPhone 18 Pro Max 512GB 勃艮第酒红色<span class="q">22台</span><span class="m"> · 35天销37 · WOI3.0</span></div>
+<div class="row">· iPhone 18 Pro Max 256GB 勃艮第酒红色<span class="q">14台</span><span class="m"> · 35天销32 · WOI2.2</span></div>
+<div class="row">· iPhone 18 Pro Max 512GB 冰川蓝色<span class="q">21台</span><span class="m"> · 35天销28 · WOI3.8</span></div>
+<div class="row">· iPhone 17 Pro 256GB 银色<span class="q">9台</span><span class="m"> · 35天销27 · WOI1.7</span></div>
+<div class="row">· iPhone 18 Pro Max 512GB 银色<span class="q">5台</span><span class="m"> · 35天销23 · WOI1.1</span></div>
+<div class="row">· Series 12 GPS 42mm 浅金色 · 沙砾色  S/M<span class="q">39台</span><span class="m"> · 35天销19 · WOI10.3</span></div>
+<div class="row">· iPhone 17 256GB 白色<span class="q">5台</span><span class="m"> · 35天销18 · WOI1.4</span></div>
+<div class="row">· iPhone 18 Pro 512GB 勃艮第酒红色<span class="q">14台</span><span class="m"> · 35天销13 · WOI5.4</span></div></div>
+    <div class="hc warn"><h3>⚠ 缺货 · 高销量低库存</h3><div class="row">· iPhone 17 256GB 黑色<span class="q">仅剩2台</span><span class="m"> · 35天销10 · WOI1.0</span></div>
+<div class="row">· iPhone 18 Pro Max 512GB 黑色<span class="q">仅剩1台</span><span class="m"> · 35天销5 · WOI1.0</span></div>
+<div class="row">· Series 12 GPS 42mm 深空灰色 · 海军蓝色  S/M<span class="q">仅剩2台</span><span class="m"> · 35天销7 · WOI1.4</span></div>
+<div class="row">· iPad (11th Gen) 128GB 银色<span class="q">仅剩2台</span><span class="m"> · 35天销6 · WOI1.7</span></div>
+<div class="row">· Series 12 GPS 42mm 黑色 · 黑色  S/M<span class="q">仅剩1台</span><span class="m"> · 35天销4 · WOI1.2</span></div>
+<div class="row">· iPhone Duo 512GB 夜空色<span class="q">仅剩2台</span><span class="m"> · 35天销5 · WOI2.0</span></div>
+<div class="row">· iPhone 17 256GB 薰衣草紫色<span class="q">仅剩2台</span><span class="m"> · 35天销5 · WOI2.0</span></div>
+<div class="row">· iPad Mini 8 128GB 配标准玻璃 - 星光色 128GB 星光…<span class="q">仅剩1台</span><span class="m"> · 35天销3 · WOI1.7</span></div></div>
+  </div>
+    <div class="card"><div class="card-head"><span><span class="bar" style="background:#0071e3"></span>📱 iPhone 手机</span><span class="cnt">236 台</span></div>
+      <table><tr class="grow"><td colspan="3">iPhone 18 Pro</td></tr>
+<tr class="drow">
+  <td class="v">256GB 勃艮第酒红色</td>
+  <td class="qc"><span class="qty" style="background:#e8f9ed;color:#248a3d">44台</span></td>
+  <td class="s"><span style="color:#34c759">● 充足</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">512GB 勃艮第酒红色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#e3f7ea;color:#1b7a3d">14台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#34c759">● 充足</span><span style="background:#fff0e5;color:#c65100;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px">热销</span></td>
+<tr class="drow">
+  <td class="v">512GB 勃艮第酒红色</td>
+  <td class="qc"><span class="qty" style="background:#e8f9ed;color:#248a3d">14台</span></td>
+  <td class="s"><span style="color:#34c759">● 充足</span><span class="tag" style="background:#fff0e5;color:#c65100">热销</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 银色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#e3f7ea;color:#1b7a3d">10台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#34c759">● 充足</span><span style="background:#fff0e5;color:#c65100;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px">热销</span></td>
+<tr class="drow">
+  <td class="v">256GB 银色</td>
+  <td class="qc"><span class="qty" style="background:#e8f9ed;color:#248a3d">10台</span></td>
+  <td class="s"><span style="color:#34c759">● 充足</span><span class="tag" style="background:#fff0e5;color:#c65100">热销</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 冰川蓝色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#e3f7ea;color:#1b7a3d">9台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#34c759">● 充足</span><span style="background:#fff0e5;color:#c65100;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px">热销</span></td>
+<tr class="drow">
+  <td class="v">256GB 冰川蓝色</td>
+  <td class="qc"><span class="qty" style="background:#e8f9ed;color:#248a3d">9台</span></td>
+  <td class="s"><span style="color:#34c759">● 充足</span><span class="tag" style="background:#fff0e5;color:#c65100">热销</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">512GB 银色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#e3f7ea;color:#1b7a3d">7台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#34c759">● 充足</span></td>
+<tr class="drow">
+  <td class="v">512GB 银色</td>
+  <td class="qc"><span class="qty" style="background:#e8f9ed;color:#248a3d">7台</span></td>
+  <td class="s"><span style="color:#34c759">● 充足</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">512GB 冰川蓝色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#fff0d9;color:#a85c00">4台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff9f0a">● 预警</span></td>
+<tr class="drow">
+  <td class="v">512GB 冰川蓝色</td>
+  <td class="qc"><span class="qty" style="background:#fff2df;color:#b26b00">4台</span></td>
+  <td class="s"><span style="color:#ff9f0a">● 预警</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 黑色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#fff0d9;color:#a85c00">3台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff9f0a">● 预警</span></td>
+<tr class="drow">
+  <td class="v">256GB 黑色</td>
+  <td class="qc"><span class="qty" style="background:#fff2df;color:#b26b00">3台</span></td>
+  <td class="s"><span style="color:#ff9f0a">● 预警</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">512GB 黑色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#fff0d9;color:#a85c00">3台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff9f0a">● 预警</span></td>
+<tr class="drow">
+  <td class="v">512GB 黑色</td>
+  <td class="qc"><span class="qty" style="background:#fff2df;color:#b26b00">3台</span></td>
+  <td class="s"><span style="color:#ff9f0a">● 预警</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">2TB 勃艮第酒红色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">2TB 勃艮第酒红色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">iPhone 18 Pro Max</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 银色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#e3f7ea;color:#1b7a3d">28台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#34c759">● 充足</span><span style="background:#fff0e5;color:#c65100;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px">热销</span></td>
+<tr class="grow"><td colspan="3">iPhone 18 Pro Max</td></tr>
+<tr class="drow">
+  <td class="v">256GB 银色</td>
+  <td class="qc"><span class="qty" style="background:#e8f9ed;color:#248a3d">28台</span></td>
+  <td class="s"><span style="color:#34c759">● 充足</span><span class="tag" style="background:#fff0e5;color:#c65100">热销</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">512GB 勃艮第酒红色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#e3f7ea;color:#1b7a3d">22台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#34c759">● 充足</span><span style="background:#fff0e5;color:#c65100;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px">热销</span></td>
+<tr class="drow">
+  <td class="v">512GB 勃艮第酒红色</td>
+  <td class="qc"><span class="qty" style="background:#e8f9ed;color:#248a3d">22台</span></td>
+  <td class="s"><span style="color:#34c759">● 充足</span><span class="tag" style="background:#fff0e5;color:#c65100">热销</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">512GB 冰川蓝色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#e3f7ea;color:#1b7a3d">21台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#34c759">● 充足</span><span style="background:#fff0e5;color:#c65100;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px">热销</span></td>
+<tr class="drow">
+  <td class="v">512GB 冰川蓝色</td>
+  <td class="qc"><span class="qty" style="background:#e8f9ed;color:#248a3d">21台</span></td>
+  <td class="s"><span style="color:#34c759">● 充足</span><span class="tag" style="background:#fff0e5;color:#c65100">热销</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 勃艮第酒红色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#e3f7ea;color:#1b7a3d">14台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#34c759">● 充足</span><span style="background:#fff0e5;color:#c65100;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px">热销</span></td>
+<tr class="drow">
+  <td class="v">256GB 勃艮第酒红色</td>
+  <td class="qc"><span class="qty" style="background:#e8f9ed;color:#248a3d">14台</span></td>
+  <td class="s"><span style="color:#34c759">● 充足</span><span class="tag" style="background:#fff0e5;color:#c65100">热销</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 冰川蓝色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#e3f7ea;color:#1b7a3d">8台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#34c759">● 充足</span><span style="background:#fff0e5;color:#c65100;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px">热销</span></td>
+<tr class="drow">
+  <td class="v">256GB 冰川蓝色</td>
+  <td class="qc"><span class="qty" style="background:#e8f9ed;color:#248a3d">8台</span></td>
+  <td class="s"><span style="color:#34c759">● 充足</span><span class="tag" style="background:#fff0e5;color:#c65100">热销</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">512GB 银色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#fff0d9;color:#a85c00">5台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff9f0a">● 预警</span><span style="background:#ffeded;color:#c62828;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px">断货风险</span></td>
+<tr class="drow">
+  <td class="v">512GB 银色</td>
+  <td class="qc"><span class="qty" style="background:#fff2df;color:#b26b00">5台</span></td>
+  <td class="s"><span style="color:#ff9f0a">● 预警</span><span class="tag" style="background:#ffe9e9;color:#c62828">断货风险</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 黑色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#fff0d9;color:#a85c00">4台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff9f0a">● 预警</span></td>
+<tr class="drow">
+  <td class="v">256GB 黑色</td>
+  <td class="qc"><span class="qty" style="background:#fff2df;color:#b26b00">4台</span></td>
+  <td class="s"><span style="color:#ff9f0a">● 预警</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">1TB 冰川蓝色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">1TB 冰川蓝色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">2TB 勃艮第酒红色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">2TB 勃艮第酒红色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">2TB 银色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">2TB 银色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">2TB 黑色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">2TB 黑色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">512GB 黑色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">512GB 黑色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">iPhone 17 Pro</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 银色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#e3f7ea;color:#1b7a3d">9台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#34c759">● 充足</span><span style="background:#fff0e5;color:#c65100;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px">热销</span></td>
+<tr class="grow"><td colspan="3">iPhone 17 Pro</td></tr>
+<tr class="drow">
+  <td class="v">256GB 银色</td>
+  <td class="qc"><span class="qty" style="background:#e8f9ed;color:#248a3d">9台</span></td>
+  <td class="s"><span style="color:#34c759">● 充足</span><span class="tag" style="background:#fff0e5;color:#c65100">热销</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 深蓝色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">256GB 深蓝色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">iPhone 17</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 白色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#fff0d9;color:#a85c00">5台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff9f0a">● 预警</span><span style="background:#ffeded;color:#c62828;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px">断货风险</span></td>
+<tr class="grow"><td colspan="3">iPhone 17</td></tr>
+<tr class="drow">
+  <td class="v">256GB 白色</td>
+  <td class="qc"><span class="qty" style="background:#fff2df;color:#b26b00">5台</span></td>
+  <td class="s"><span style="color:#ff9f0a">● 预警</span><span class="tag" style="background:#ffe9e9;color:#c62828">断货风险</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 薰衣草紫色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">256GB 薰衣草紫色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 青雾蓝色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">256GB 青雾蓝色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 黑色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span><span style="background:#ffeded;color:#c62828;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px">断货风险</span></td>
+<tr class="drow">
+  <td class="v">256GB 黑色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span><span class="tag" style="background:#ffe9e9;color:#c62828">断货风险</span></td>
 </tr>
-<tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">iPhone Duo</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">512GB 星光白色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#fff0d9;color:#a85c00">4台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff9f0a">● 预警</span><span style="background:#ffeded;color:#c62828;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px">断货风险</span></td>
+<tr class="grow"><td colspan="3">iPhone Duo</td></tr>
+<tr class="drow">
+  <td class="v">512GB 星光白色</td>
+  <td class="qc"><span class="qty" style="background:#fff2df;color:#b26b00">4台</span></td>
+  <td class="s"><span style="color:#ff9f0a">● 预警</span><span class="tag" style="background:#ffe9e9;color:#c62828">断货风险</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">512GB 夜空色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">512GB 夜空色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">iPhone 17 Pro Max</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 银色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#fff0d9;color:#a85c00">3台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff9f0a">● 预警</span><span style="background:#fff0e5;color:#c65100;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px">热销</span></td>
+<tr class="grow"><td colspan="3">iPhone 17 Pro Max</td></tr>
+<tr class="drow">
+  <td class="v">256GB 银色</td>
+  <td class="qc"><span class="qty" style="background:#fff2df;color:#b26b00">3台</span></td>
+  <td class="s"><span style="color:#ff9f0a">● 预警</span><span class="tag" style="background:#fff0e5;color:#c65100">热销</span></td>
 </tr>
-<tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">iPhone Air</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 天蓝色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="grow"><td colspan="3">iPhone Air</td></tr>
+<tr class="drow">
+  <td class="v">256GB 天蓝色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 浅金色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">256GB 浅金色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 深空黑色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">256GB 深空黑色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr></table></div>
-</div>
+  </div>
 
-<div class="tab-content" id="tab-watch">
-  <div class="highlight">
-    <div class="highlight-box hbox-blue">
-      <h3>★ 主推 · 按销量</h3>
-      <div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 512GB 勃艮第酒红色 <span style="color:#0051D4;font-weight:700">22台</span><span style="color:#86868b;font-size:11px"> · 35天销37台 WOI3.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 256GB 勃艮第酒红色 <span style="color:#1E8E3E;font-weight:700">14台</span><span style="color:#86868b;font-size:11px"> · 35天销32台 WOI2.2</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 512GB 冰川蓝色 <span style="color:#8E44AD;font-weight:700">21台</span><span style="color:#86868b;font-size:11px"> · 35天销28台 WOI3.8</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 17 Pro 256GB 银色 <span style="color:#E37400;font-weight:700">9台</span><span style="color:#86868b;font-size:11px"> · 35天销27台 WOI1.7</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 512GB 银色 <span style="color:#D93025;font-weight:700">5台</span><span style="color:#86868b;font-size:11px"> · 35天销23台 WOI1.1</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· Series 12 GPS 42mm 浅金色 · 沙砾色  S/M <span style="color:#00897B;font-weight:700">39台</span><span style="color:#86868b;font-size:11px"> · 35天销19台 WOI10.3</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 17 256GB 白色 <span style="color:#3949AB;font-weight:700">5台</span><span style="color:#86868b;font-size:11px"> · 35天销18台 WOI1.4</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro 512GB 勃艮第酒红色 <span style="color:#F4511E;font-weight:700">14台</span><span style="color:#86868b;font-size:11px"> · 35天销13台 WOI5.4</span></div>
-    </div>
-    <div class="highlight-box hbox-red">
-      <h3>⚠️ 缺货 · 高销量低库存</h3>
-      <div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 17 256GB 黑色 <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销10台 WOI1.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 512GB 黑色 <span style="color:#c62828;font-weight:700">仅剩1台</span><span style="color:#a85c00;font-size:11px"> · 35天销5台 WOI1.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· Series 12 GPS 42mm 深空灰色 · 海军蓝色  S/M <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销7台 WOI1.4</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPad (11th Gen) 128GB 银色 <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销6台 WOI1.7</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· Series 12 GPS 42mm 黑色 · 黑色  S/M <span style="color:#c62828;font-weight:700">仅剩1台</span><span style="color:#a85c00;font-size:11px"> · 35天销4台 WOI1.2</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone Duo 512GB 夜空色 <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销5台 WOI2.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 17 256GB 薰衣草紫色 <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销5台 WOI2.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPad Mini 8 128GB 配标准玻璃 - 星光色 128GB 星光… <span style="color:#c62828;font-weight:700">仅剩1台</span><span style="color:#a85c00;font-size:11px"> · 35天销3台 WOI1.7</span></div>
-    </div>
+  <div class="tab-content" id="tab-watch">
+    <div class="hc-grid">
+    <div class="hc push"><h3>★ 主推 · 按销量</h3><div class="row">· iPhone 18 Pro Max 512GB 勃艮第酒红色<span class="q">22台</span><span class="m"> · 35天销37 · WOI3.0</span></div>
+<div class="row">· iPhone 18 Pro Max 256GB 勃艮第酒红色<span class="q">14台</span><span class="m"> · 35天销32 · WOI2.2</span></div>
+<div class="row">· iPhone 18 Pro Max 512GB 冰川蓝色<span class="q">21台</span><span class="m"> · 35天销28 · WOI3.8</span></div>
+<div class="row">· iPhone 17 Pro 256GB 银色<span class="q">9台</span><span class="m"> · 35天销27 · WOI1.7</span></div>
+<div class="row">· iPhone 18 Pro Max 512GB 银色<span class="q">5台</span><span class="m"> · 35天销23 · WOI1.1</span></div>
+<div class="row">· Series 12 GPS 42mm 浅金色 · 沙砾色  S/M<span class="q">39台</span><span class="m"> · 35天销19 · WOI10.3</span></div>
+<div class="row">· iPhone 17 256GB 白色<span class="q">5台</span><span class="m"> · 35天销18 · WOI1.4</span></div>
+<div class="row">· iPhone 18 Pro 512GB 勃艮第酒红色<span class="q">14台</span><span class="m"> · 35天销13 · WOI5.4</span></div></div>
+    <div class="hc warn"><h3>⚠ 缺货 · 高销量低库存</h3><div class="row">· iPhone 17 256GB 黑色<span class="q">仅剩2台</span><span class="m"> · 35天销10 · WOI1.0</span></div>
+<div class="row">· iPhone 18 Pro Max 512GB 黑色<span class="q">仅剩1台</span><span class="m"> · 35天销5 · WOI1.0</span></div>
+<div class="row">· Series 12 GPS 42mm 深空灰色 · 海军蓝色  S/M<span class="q">仅剩2台</span><span class="m"> · 35天销7 · WOI1.4</span></div>
+<div class="row">· iPad (11th Gen) 128GB 银色<span class="q">仅剩2台</span><span class="m"> · 35天销6 · WOI1.7</span></div>
+<div class="row">· Series 12 GPS 42mm 黑色 · 黑色  S/M<span class="q">仅剩1台</span><span class="m"> · 35天销4 · WOI1.2</span></div>
+<div class="row">· iPhone Duo 512GB 夜空色<span class="q">仅剩2台</span><span class="m"> · 35天销5 · WOI2.0</span></div>
+<div class="row">· iPhone 17 256GB 薰衣草紫色<span class="q">仅剩2台</span><span class="m"> · 35天销5 · WOI2.0</span></div>
+<div class="row">· iPad Mini 8 128GB 配标准玻璃 - 星光色 128GB 星光…<span class="q">仅剩1台</span><span class="m"> · 35天销3 · WOI1.7</span></div></div>
   </div>
-  <div style="background:#fff;border-radius:12px;margin-bottom:14px;overflow:hidden;border:1px solid #e5e5ea;box-shadow:0 1px 3px rgba(0,0,0,.04)">
-  <div style="background:#6d28d9;color:#fff;padding:12px 18px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:center">
-    ⌚ Apple Watch <span style="background:rgba(255,255,255,.2);padding:2px 10px;border-radius:12px;font-size:12px">90 台</span>
-  </div>
-  <table style="width:100%;border-collapse:collapse"><tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">Series 12 GPS</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">42mm 浅金色 · 沙砾色  S/M</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#e3f7ea;color:#1b7a3d">39台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#34c759">● 充足</span><span style="background:#fff0e5;color:#c65100;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px">热销</span></td>
+    <div class="card"><div class="card-head"><span><span class="bar" style="background:#8e5bd0"></span>⌚ Apple Watch</span><span class="cnt">90 台</span></div>
+      <table><tr class="grow"><td colspan="3">Series 12 GPS</td></tr>
+<tr class="drow">
+  <td class="v">42mm 浅金色 · 沙砾色  S/M</td>
+  <td class="qc"><span class="qty" style="background:#e8f9ed;color:#248a3d">39台</span></td>
+  <td class="s"><span style="color:#34c759">● 充足</span><span class="tag" style="background:#fff0e5;color:#c65100">热销</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">46mm 黑色 · 黑色  M/L</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#e3f7ea;color:#1b7a3d">8台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#34c759">● 充足</span></td>
+<tr class="drow">
+  <td class="v">46mm 黑色 · 黑色  M/L</td>
+  <td class="qc"><span class="qty" style="background:#e8f9ed;color:#248a3d">8台</span></td>
+  <td class="s"><span style="color:#34c759">● 充足</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">46mm 浅金色 · 沙砾色  M/L</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#fff0d9;color:#a85c00">3台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff9f0a">● 预警</span></td>
+<tr class="drow">
+  <td class="v">46mm 浅金色 · 沙砾色  M/L</td>
+  <td class="qc"><span class="qty" style="background:#fff2df;color:#b26b00">3台</span></td>
+  <td class="s"><span style="color:#ff9f0a">● 预警</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">46mm 深古铜色 · 橄榄色  S/M</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#fff0d9;color:#a85c00">3台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff9f0a">● 预警</span></td>
+<tr class="drow">
+  <td class="v">46mm 深古铜色 · 橄榄色  S/M</td>
+  <td class="qc"><span class="qty" style="background:#fff2df;color:#b26b00">3台</span></td>
+  <td class="s"><span style="color:#ff9f0a">● 预警</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">46mm 深空灰色 · 海军蓝色  M/L</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#fff0d9;color:#a85c00">3台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff9f0a">● 预警</span></td>
+<tr class="drow">
+  <td class="v">46mm 深空灰色 · 海军蓝色  M/L</td>
+  <td class="qc"><span class="qty" style="background:#fff2df;color:#b26b00">3台</span></td>
+  <td class="s"><span style="color:#ff9f0a">● 预警</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">42mm 深空灰色 · 海军蓝色  S/M</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">42mm 深空灰色 · 海军蓝色  S/M</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">46mm 深古铜色 · 橄榄色  M/L</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">46mm 深古铜色 · 橄榄色  M/L</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">46mm 深空灰色 · 海军蓝色  S/M</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">46mm 深空灰色 · 海军蓝色  S/M</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">46mm 黑色 · 黑色  S/M</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">46mm 黑色 · 黑色  S/M</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">42mm 浅金色 · 沙砾色  M/L</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">42mm 浅金色 · 沙砾色  M/L</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">42mm 深空灰色 · 海军蓝色  M/L</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">42mm 深空灰色 · 海军蓝色  M/L</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">42mm 黑色 · 黑色  S/M</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">42mm 黑色 · 黑色  S/M</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">46mm 浅金色 · 沙砾色  S/M</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">46mm 浅金色 · 沙砾色  S/M</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">Series 12 Cell</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">42mm 深空灰色 · 海军蓝色  S/M</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#fff0d9;color:#a85c00">3台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff9f0a">● 预警</span></td>
+<tr class="grow"><td colspan="3">Series 12 Cell</td></tr>
+<tr class="drow">
+  <td class="v">42mm 深空灰色 · 海军蓝色  S/M</td>
+  <td class="qc"><span class="qty" style="background:#fff2df;color:#b26b00">3台</span></td>
+  <td class="s"><span style="color:#ff9f0a">● 预警</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">42mm 浅金色 · 沙砾色  S/M</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">42mm 浅金色 · 沙砾色  S/M</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">46mm 黑色 · 黑色  M/L</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">46mm 黑色 · 黑色  M/L</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">42mm 浅金色 · 沙砾色  M/L</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">42mm 浅金色 · 沙砾色  M/L</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">42mm 深古铜色 · 橄榄色  S/M</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">42mm 深古铜色 · 橄榄色  S/M</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">46mm 浅金色 · 沙砾色  S/M</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">46mm 浅金色 · 沙砾色  S/M</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">46mm 深空灰色 · 海军蓝色  M/L</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">46mm 深空灰色 · 海军蓝色  M/L</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">46mm 黑色 · 黑色  S/M</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">46mm 黑色 · 黑色  S/M</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">Apple Watch Ultra 4</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">49mm 黑色 · 半透明黑色海洋</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="grow"><td colspan="3">Apple Watch Ultra 4</td></tr>
+<tr class="drow">
+  <td class="v">49mm 黑色 · 半透明黑色海洋</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">SE3 GPS</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">40mm 星光色 · 沙砾色  S/M</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="grow"><td colspan="3">SE3 GPS</td></tr>
+<tr class="drow">
+  <td class="v">40mm 星光色 · 沙砾色  S/M</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">40mm 午夜色 · 海军蓝色  S/M</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">40mm 午夜色 · 海军蓝色  S/M</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">40mm 星光色 · 沙砾色  M/L</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">40mm 星光色 · 沙砾色  M/L</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">44mm 午夜色 · 海军蓝色  M/L</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">44mm 午夜色 · 海军蓝色  M/L</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">44mm 星光色 · 沙砾色  M/L</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">44mm 星光色 · 沙砾色  M/L</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">SE3 Cell</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">40mm 星光色 · 沙砾色  S/M</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="grow"><td colspan="3">SE3 Cell</td></tr>
+<tr class="drow">
+  <td class="v">40mm 星光色 · 沙砾色  S/M</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">44mm 午夜色 · 海军蓝色  M/L</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">44mm 午夜色 · 海军蓝色  M/L</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr></table></div>
-</div>
+  </div>
 
-<div class="tab-content" id="tab-ipad">
-  <div class="highlight">
-    <div class="highlight-box hbox-blue">
-      <h3>★ 主推 · 按销量</h3>
-      <div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 512GB 勃艮第酒红色 <span style="color:#0051D4;font-weight:700">22台</span><span style="color:#86868b;font-size:11px"> · 35天销37台 WOI3.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 256GB 勃艮第酒红色 <span style="color:#1E8E3E;font-weight:700">14台</span><span style="color:#86868b;font-size:11px"> · 35天销32台 WOI2.2</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 512GB 冰川蓝色 <span style="color:#8E44AD;font-weight:700">21台</span><span style="color:#86868b;font-size:11px"> · 35天销28台 WOI3.8</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 17 Pro 256GB 银色 <span style="color:#E37400;font-weight:700">9台</span><span style="color:#86868b;font-size:11px"> · 35天销27台 WOI1.7</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 512GB 银色 <span style="color:#D93025;font-weight:700">5台</span><span style="color:#86868b;font-size:11px"> · 35天销23台 WOI1.1</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· Series 12 GPS 42mm 浅金色 · 沙砾色  S/M <span style="color:#00897B;font-weight:700">39台</span><span style="color:#86868b;font-size:11px"> · 35天销19台 WOI10.3</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 17 256GB 白色 <span style="color:#3949AB;font-weight:700">5台</span><span style="color:#86868b;font-size:11px"> · 35天销18台 WOI1.4</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro 512GB 勃艮第酒红色 <span style="color:#F4511E;font-weight:700">14台</span><span style="color:#86868b;font-size:11px"> · 35天销13台 WOI5.4</span></div>
-    </div>
-    <div class="highlight-box hbox-red">
-      <h3>⚠️ 缺货 · 高销量低库存</h3>
-      <div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 17 256GB 黑色 <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销10台 WOI1.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 512GB 黑色 <span style="color:#c62828;font-weight:700">仅剩1台</span><span style="color:#a85c00;font-size:11px"> · 35天销5台 WOI1.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· Series 12 GPS 42mm 深空灰色 · 海军蓝色  S/M <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销7台 WOI1.4</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPad (11th Gen) 128GB 银色 <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销6台 WOI1.7</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· Series 12 GPS 42mm 黑色 · 黑色  S/M <span style="color:#c62828;font-weight:700">仅剩1台</span><span style="color:#a85c00;font-size:11px"> · 35天销4台 WOI1.2</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone Duo 512GB 夜空色 <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销5台 WOI2.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 17 256GB 薰衣草紫色 <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销5台 WOI2.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPad Mini 8 128GB 配标准玻璃 - 星光色 128GB 星光… <span style="color:#c62828;font-weight:700">仅剩1台</span><span style="color:#a85c00;font-size:11px"> · 35天销3台 WOI1.7</span></div>
-    </div>
+  <div class="tab-content" id="tab-ipad">
+    <div class="hc-grid">
+    <div class="hc push"><h3>★ 主推 · 按销量</h3><div class="row">· iPhone 18 Pro Max 512GB 勃艮第酒红色<span class="q">22台</span><span class="m"> · 35天销37 · WOI3.0</span></div>
+<div class="row">· iPhone 18 Pro Max 256GB 勃艮第酒红色<span class="q">14台</span><span class="m"> · 35天销32 · WOI2.2</span></div>
+<div class="row">· iPhone 18 Pro Max 512GB 冰川蓝色<span class="q">21台</span><span class="m"> · 35天销28 · WOI3.8</span></div>
+<div class="row">· iPhone 17 Pro 256GB 银色<span class="q">9台</span><span class="m"> · 35天销27 · WOI1.7</span></div>
+<div class="row">· iPhone 18 Pro Max 512GB 银色<span class="q">5台</span><span class="m"> · 35天销23 · WOI1.1</span></div>
+<div class="row">· Series 12 GPS 42mm 浅金色 · 沙砾色  S/M<span class="q">39台</span><span class="m"> · 35天销19 · WOI10.3</span></div>
+<div class="row">· iPhone 17 256GB 白色<span class="q">5台</span><span class="m"> · 35天销18 · WOI1.4</span></div>
+<div class="row">· iPhone 18 Pro 512GB 勃艮第酒红色<span class="q">14台</span><span class="m"> · 35天销13 · WOI5.4</span></div></div>
+    <div class="hc warn"><h3>⚠ 缺货 · 高销量低库存</h3><div class="row">· iPhone 17 256GB 黑色<span class="q">仅剩2台</span><span class="m"> · 35天销10 · WOI1.0</span></div>
+<div class="row">· iPhone 18 Pro Max 512GB 黑色<span class="q">仅剩1台</span><span class="m"> · 35天销5 · WOI1.0</span></div>
+<div class="row">· Series 12 GPS 42mm 深空灰色 · 海军蓝色  S/M<span class="q">仅剩2台</span><span class="m"> · 35天销7 · WOI1.4</span></div>
+<div class="row">· iPad (11th Gen) 128GB 银色<span class="q">仅剩2台</span><span class="m"> · 35天销6 · WOI1.7</span></div>
+<div class="row">· Series 12 GPS 42mm 黑色 · 黑色  S/M<span class="q">仅剩1台</span><span class="m"> · 35天销4 · WOI1.2</span></div>
+<div class="row">· iPhone Duo 512GB 夜空色<span class="q">仅剩2台</span><span class="m"> · 35天销5 · WOI2.0</span></div>
+<div class="row">· iPhone 17 256GB 薰衣草紫色<span class="q">仅剩2台</span><span class="m"> · 35天销5 · WOI2.0</span></div>
+<div class="row">· iPad Mini 8 128GB 配标准玻璃 - 星光色 128GB 星光…<span class="q">仅剩1台</span><span class="m"> · 35天销3 · WOI1.7</span></div></div>
   </div>
-  <div style="background:#fff;border-radius:12px;margin-bottom:14px;overflow:hidden;border:1px solid #e5e5ea;box-shadow:0 1px 3px rgba(0,0,0,.04)">
-  <div style="background:#c2620a;color:#fff;padding:12px 18px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:center">
-    🖥 iPad <span style="background:rgba(255,255,255,.2);padding:2px 10px;border-radius:12px;font-size:12px">29 台</span>
-  </div>
-  <table style="width:100%;border-collapse:collapse"><tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">iPad Air 11in (8th Gen)</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 深空灰色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#fff0d9;color:#a85c00">4台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff9f0a">● 预警</span></td>
+    <div class="card"><div class="card-head"><span><span class="bar" style="background:#d98324"></span>🖥 iPad</span><span class="cnt">29 台</span></div>
+      <table><tr class="grow"><td colspan="3">iPad Air 11in (8th Gen)</td></tr>
+<tr class="drow">
+  <td class="v">256GB 深空灰色</td>
+  <td class="qc"><span class="qty" style="background:#fff2df;color:#b26b00">4台</span></td>
+  <td class="s"><span style="color:#ff9f0a">● 预警</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">128GB 深空灰色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">128GB 深空灰色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">128GB 蓝色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">128GB 蓝色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 星光色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">256GB 星光色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 紫色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">256GB 紫色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">128GB 星光色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">128GB 星光色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">128GB 紫色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">128GB 紫色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">iPad (11th Gen)</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">128GB 粉色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="grow"><td colspan="3">iPad (11th Gen)</td></tr>
+<tr class="drow">
+  <td class="v">128GB 粉色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">128GB 银色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">128GB 银色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 粉色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">256GB 粉色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">128GB 蓝色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">128GB 蓝色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 蓝色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">256GB 蓝色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">iPad Mini 8</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">128GB 配标准玻璃 - 午夜色 128GB 午夜色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="grow"><td colspan="3">iPad Mini 8</td></tr>
+<tr class="drow">
+  <td class="v">128GB 配标准玻璃 - 午夜色 128GB 午夜色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">128GB 配标准玻璃 - 星光色 128GB 星光色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">128GB 配标准玻璃 - 星光色 128GB 星光色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">iPad Pro 11in (6th Gen)</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 深空黑色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="grow"><td colspan="3">iPad Pro 11in (6th Gen)</td></tr>
+<tr class="drow">
+  <td class="v">256GB 深空黑色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">256GB 银色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">256GB 银色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr></table></div>
-</div>
+  </div>
 
-<div class="tab-content" id="tab-mac">
-  <div class="highlight">
-    <div class="highlight-box hbox-blue">
-      <h3>★ 主推 · 按销量</h3>
-      <div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 512GB 勃艮第酒红色 <span style="color:#0051D4;font-weight:700">22台</span><span style="color:#86868b;font-size:11px"> · 35天销37台 WOI3.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 256GB 勃艮第酒红色 <span style="color:#1E8E3E;font-weight:700">14台</span><span style="color:#86868b;font-size:11px"> · 35天销32台 WOI2.2</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 512GB 冰川蓝色 <span style="color:#8E44AD;font-weight:700">21台</span><span style="color:#86868b;font-size:11px"> · 35天销28台 WOI3.8</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 17 Pro 256GB 银色 <span style="color:#E37400;font-weight:700">9台</span><span style="color:#86868b;font-size:11px"> · 35天销27台 WOI1.7</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 512GB 银色 <span style="color:#D93025;font-weight:700">5台</span><span style="color:#86868b;font-size:11px"> · 35天销23台 WOI1.1</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· Series 12 GPS 42mm 浅金色 · 沙砾色  S/M <span style="color:#00897B;font-weight:700">39台</span><span style="color:#86868b;font-size:11px"> · 35天销19台 WOI10.3</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 17 256GB 白色 <span style="color:#3949AB;font-weight:700">5台</span><span style="color:#86868b;font-size:11px"> · 35天销18台 WOI1.4</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro 512GB 勃艮第酒红色 <span style="color:#F4511E;font-weight:700">14台</span><span style="color:#86868b;font-size:11px"> · 35天销13台 WOI5.4</span></div>
-    </div>
-    <div class="highlight-box hbox-red">
-      <h3>⚠️ 缺货 · 高销量低库存</h3>
-      <div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 17 256GB 黑色 <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销10台 WOI1.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 18 Pro Max 512GB 黑色 <span style="color:#c62828;font-weight:700">仅剩1台</span><span style="color:#a85c00;font-size:11px"> · 35天销5台 WOI1.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· Series 12 GPS 42mm 深空灰色 · 海军蓝色  S/M <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销7台 WOI1.4</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPad (11th Gen) 128GB 银色 <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销6台 WOI1.7</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· Series 12 GPS 42mm 黑色 · 黑色  S/M <span style="color:#c62828;font-weight:700">仅剩1台</span><span style="color:#a85c00;font-size:11px"> · 35天销4台 WOI1.2</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone Duo 512GB 夜空色 <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销5台 WOI2.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPhone 17 256GB 薰衣草紫色 <span style="color:#c62828;font-weight:700">仅剩2台</span><span style="color:#a85c00;font-size:11px"> · 35天销5台 WOI2.0</span></div>
-<div style="font-size:12px;color:#1d1d1f;margin-bottom:7px">· iPad Mini 8 128GB 配标准玻璃 - 星光色 128GB 星光… <span style="color:#c62828;font-weight:700">仅剩1台</span><span style="color:#a85c00;font-size:11px"> · 35天销3台 WOI1.7</span></div>
-    </div>
+  <div class="tab-content" id="tab-mac">
+    <div class="hc-grid">
+    <div class="hc push"><h3>★ 主推 · 按销量</h3><div class="row">· iPhone 18 Pro Max 512GB 勃艮第酒红色<span class="q">22台</span><span class="m"> · 35天销37 · WOI3.0</span></div>
+<div class="row">· iPhone 18 Pro Max 256GB 勃艮第酒红色<span class="q">14台</span><span class="m"> · 35天销32 · WOI2.2</span></div>
+<div class="row">· iPhone 18 Pro Max 512GB 冰川蓝色<span class="q">21台</span><span class="m"> · 35天销28 · WOI3.8</span></div>
+<div class="row">· iPhone 17 Pro 256GB 银色<span class="q">9台</span><span class="m"> · 35天销27 · WOI1.7</span></div>
+<div class="row">· iPhone 18 Pro Max 512GB 银色<span class="q">5台</span><span class="m"> · 35天销23 · WOI1.1</span></div>
+<div class="row">· Series 12 GPS 42mm 浅金色 · 沙砾色  S/M<span class="q">39台</span><span class="m"> · 35天销19 · WOI10.3</span></div>
+<div class="row">· iPhone 17 256GB 白色<span class="q">5台</span><span class="m"> · 35天销18 · WOI1.4</span></div>
+<div class="row">· iPhone 18 Pro 512GB 勃艮第酒红色<span class="q">14台</span><span class="m"> · 35天销13 · WOI5.4</span></div></div>
+    <div class="hc warn"><h3>⚠ 缺货 · 高销量低库存</h3><div class="row">· iPhone 17 256GB 黑色<span class="q">仅剩2台</span><span class="m"> · 35天销10 · WOI1.0</span></div>
+<div class="row">· iPhone 18 Pro Max 512GB 黑色<span class="q">仅剩1台</span><span class="m"> · 35天销5 · WOI1.0</span></div>
+<div class="row">· Series 12 GPS 42mm 深空灰色 · 海军蓝色  S/M<span class="q">仅剩2台</span><span class="m"> · 35天销7 · WOI1.4</span></div>
+<div class="row">· iPad (11th Gen) 128GB 银色<span class="q">仅剩2台</span><span class="m"> · 35天销6 · WOI1.7</span></div>
+<div class="row">· Series 12 GPS 42mm 黑色 · 黑色  S/M<span class="q">仅剩1台</span><span class="m"> · 35天销4 · WOI1.2</span></div>
+<div class="row">· iPhone Duo 512GB 夜空色<span class="q">仅剩2台</span><span class="m"> · 35天销5 · WOI2.0</span></div>
+<div class="row">· iPhone 17 256GB 薰衣草紫色<span class="q">仅剩2台</span><span class="m"> · 35天销5 · WOI2.0</span></div>
+<div class="row">· iPad Mini 8 128GB 配标准玻璃 - 星光色 128GB 星光…<span class="q">仅剩1台</span><span class="m"> · 35天销3 · WOI1.7</span></div></div>
   </div>
-  <div style="background:#fff;border-radius:12px;margin-bottom:14px;overflow:hidden;border:1px solid #e5e5ea;box-shadow:0 1px 3px rgba(0,0,0,.04)">
-  <div style="background:#0a7d4f;color:#fff;padding:12px 18px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:center">
-    💻 Mac <span style="background:rgba(255,255,255,.2);padding:2px 10px;border-radius:12px;font-size:12px">31 台</span>
-  </div>
-  <table style="width:100%;border-collapse:collapse"><tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">Mac mini</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">16GB, 256GB SSD M6 16GB+256GB 银色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#fff0d9;color:#a85c00">4台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff9f0a">● 预警</span></td>
+    <div class="card"><div class="card-head"><span><span class="bar" style="background:#2a9d63"></span>💻 Mac</span><span class="cnt">31 台</span></div>
+      <table><tr class="grow"><td colspan="3">Mac mini</td></tr>
+<tr class="drow">
+  <td class="v">16GB, 256GB SSD M6 16GB+256GB 银色</td>
+  <td class="qc"><span class="qty" style="background:#fff2df;color:#b26b00">4台</span></td>
+  <td class="s"><span style="color:#ff9f0a">● 预警</span></td>
 </tr>
-<tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">MacBook Air 13</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">16GB+512GB 天蓝色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#fff0d9;color:#a85c00">3台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff9f0a">● 预警</span></td>
+<tr class="grow"><td colspan="3">MacBook Air 13</td></tr>
+<tr class="drow">
+  <td class="v">16GB+512GB 天蓝色</td>
+  <td class="qc"><span class="qty" style="background:#fff2df;color:#b26b00">3台</span></td>
+  <td class="s"><span style="color:#ff9f0a">● 预警</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">16GB+1TB 银色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">16GB+1TB 银色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">16GB+512GB 星光色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">16GB+512GB 星光色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">16GB+512GB 银色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">16GB+512GB 银色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">16GB+512GB 银色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">16GB+512GB 银色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">24GB+1TB 午夜色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">24GB+1TB 午夜色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">24GB+1TB 银色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">24GB+1TB 银色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">MacBook Air 15</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">16GB+512GB 天蓝色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="grow"><td colspan="3">MacBook Air 15</td></tr>
+<tr class="drow">
+  <td class="v">16GB+512GB 天蓝色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">16GB+1TB 天蓝色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">16GB+1TB 天蓝色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">16GB+1TB 星光色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">16GB+1TB 星光色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">16GB+1TB 银色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">16GB+1TB 银色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">16GB+512GB 星光色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">16GB+512GB 星光色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">16GB+512GB 银色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">16GB+512GB 银色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">24GB+1TB 天蓝色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">24GB+1TB 天蓝色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">MacBook Neo 13</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">8GB+256GB 桃粉色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="grow"><td colspan="3">MacBook Neo 13</td></tr>
+<tr class="drow">
+  <td class="v">8GB+256GB 桃粉色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">8GB+512GB 桃粉色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">8GB+512GB 桃粉色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">8GB+512GB 银色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">2台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">8GB+512GB 银色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">2台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">8GB+256GB 银色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">8GB+256GB 银色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">8GB+256GB 靛蓝色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="drow">
+  <td class="v">8GB+256GB 靛蓝色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr>
-<tr><td colspan="3" style="background:#f5f5f7;padding:7px 18px;font-size:12px;font-weight:700;color:#1d1d1f;border-left:3px solid #0071e3">MacBook Pro 13/14 Retina</td></tr>
-<tr style="border-bottom:1px solid #eeeef0">
-  <td style="padding:9px 18px;width:40%;font-size:13px;color:#1d1d1f">16GB, 1TB SSD - 深空黑色 16GB+1TB 深空黑色</td>
-  <td style="padding:9px 8px;width:18%;text-align:center"><span style="padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#ffe3e3;color:#c62828">1台</span></td>
-  <td style="padding:9px 18px;width:25%;font-size:12px;white-space:nowrap"><span style="color:#ff3b30">● 紧缺</span></td>
+<tr class="grow"><td colspan="3">MacBook Pro 13/14 Retina</td></tr>
+<tr class="drow">
+  <td class="v">16GB, 1TB SSD - 深空黑色 16GB+1TB 深空黑色</td>
+  <td class="qc"><span class="qty" style="background:#ffe9e9;color:#c62828">1台</span></td>
+  <td class="s"><span style="color:#ff3b30">● 紧缺</span></td>
 </tr></table></div>
-</div>
+  </div>
 
-<div class="tab-content" id="tab-summary">
-  <div style="background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;border:1px solid #e5e5ea;box-shadow:0 1px 3px rgba(0,0,0,.04)">
-    <h3 style="color:#1d1d1f;font-size:16px;margin-bottom:12px">📊 库存总览</h3>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <div style="background:#f5f5f7;padding:12px;border-radius:10px;text-align:center">
-        <div style="font-size:24px;font-weight:700;color:#0051d4">236</div>
-        <div style="font-size:12px;color:#6e6e73">📱 手机</div>
-      </div>
-      <div style="background:#f5f5f7;padding:12px;border-radius:10px;text-align:center">
-        <div style="font-size:24px;font-weight:700;color:#7c3aed">90</div>
-        <div style="font-size:12px;color:#6e6e73">⌚ 手表</div>
-      </div>
-      <div style="background:#f5f5f7;padding:12px;border-radius:10px;text-align:center">
-        <div style="font-size:24px;font-weight:700;color:#b26b00">29</div>
-        <div style="font-size:12px;color:#6e6e73">🖥 iPad</div>
-      </div>
-      <div style="background:#f5f5f7;padding:12px;border-radius:10px;text-align:center">
-        <div style="font-size:24px;font-weight:700;color:#1b7a3d">31</div>
-        <div style="font-size:12px;color:#6e6e73">💻 Mac</div>
+  <div class="tab-content" id="tab-summary">
+    <div class="card" style="padding:20px">
+      <h3 style="font-size:15px;margin-bottom:4px">📊 库存总览</h3>
+      <div class="stats">
+      <div class="stat"><div class="n">236</div><div class="l">📱 手机</div></div>
+      <div class="stat"><div class="n">90</div><div class="l">⌚ 手表</div></div>
+      <div class="stat"><div class="n">29</div><div class="l">🖥 iPad</div></div>
+      <div class="stat"><div class="n">31</div><div class="l">💻 Mac</div></div>
+    </div>
+      <div style="text-align:center;margin-top:18px;padding:18px;background:var(--bg);border-radius:12px">
+        <div style="font-size:36px;font-weight:800;color:var(--accent)">386</div>
+        <div style="font-size:12px;color:var(--t2);margin-top:4px">📦 总库存（台）</div>
       </div>
     </div>
-    <div style="text-align:center;margin-top:14px;padding:12px;background:#eff6ff;border-radius:10px">
-      <div style="font-size:32px;font-weight:700;color:#0071e3">386</div>
-      <div style="font-size:13px;color:#6e6e73">📦 总库存（台）</div>
-    </div>
   </div>
-</div>
 
-<div class="footer">
-  珠海环宇城 Apple 授权专营店 · 库存看板 · 2026-12-13 · Powered by WorkBuddy · 数据源：观远BI库存看板
+  <div class="footer">珠海环宇城 Apple 授权专营店 · 库存看板 · 2026-12-13 · Powered by WorkBuddy · 数据源：观远BI库存看板</div>
 </div>
 
 <script>
