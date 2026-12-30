@@ -1,10 +1,10 @@
 var DATA = {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "summary": {
-    "total": 270,
-    "phone": 149,
+    "total": 271,
+    "phone": 151,
     "watch": 70,
-    "ipad": 23,
+    "ipad": 22,
     "mac": 28
   },
   "phone": [
@@ -20,11 +20,11 @@ var DATA = {
     {
       "series": "iPhone 18 Pro Max",
       "variant": "256GB 银色",
-      "qty": 22,
+      "qty": 21,
       "status": "green",
       "tag": "热销",
-      "s35": 9,
-      "woi": 12.22
+      "s35": 10,
+      "woi": 10.5
     },
     {
       "series": "iPhone 18 Pro Max",
@@ -47,20 +47,11 @@ var DATA = {
     {
       "series": "iPhone 18 Pro",
       "variant": "512GB 勃艮第酒红色",
-      "qty": 9,
-      "status": "green",
-      "tag": "",
-      "s35": 7,
-      "woi": 6.43
-    },
-    {
-      "series": "iPhone 18 Pro Max",
-      "variant": "512GB 勃艮第酒红色",
       "qty": 8,
       "status": "green",
       "tag": "热销",
-      "s35": 29,
-      "woi": 1.38
+      "s35": 8,
+      "woi": 5.0
     },
     {
       "series": "iPhone 18 Pro",
@@ -82,6 +73,24 @@ var DATA = {
     },
     {
       "series": "iPhone 18 Pro Max",
+      "variant": "512GB 勃艮第酒红色",
+      "qty": 7,
+      "status": "green",
+      "tag": "热销",
+      "s35": 27,
+      "woi": 1.3
+    },
+    {
+      "series": "iPhone 18 Pro",
+      "variant": "256GB 银色",
+      "qty": 6,
+      "status": "green",
+      "tag": "",
+      "s35": 6,
+      "woi": 5.0
+    },
+    {
+      "series": "iPhone 18 Pro Max",
       "variant": "256GB 冰川蓝色",
       "qty": 6,
       "status": "green",
@@ -95,26 +104,17 @@ var DATA = {
       "qty": 6,
       "status": "green",
       "tag": "",
-      "s35": 5,
-      "woi": 6.0
-    },
-    {
-      "series": "iPhone 18 Pro",
-      "variant": "256GB 银色",
-      "qty": 4,
-      "status": "orange",
-      "tag": "",
-      "s35": 6,
-      "woi": 3.33
+      "s35": 4,
+      "woi": 7.5
     },
     {
       "series": "iPhone 18 Pro",
       "variant": "256GB 黑色",
-      "qty": 3,
+      "qty": 5,
       "status": "orange",
       "tag": "",
       "s35": 5,
-      "woi": 3.0
+      "woi": 5.0
     },
     {
       "series": "iPhone 18 Pro",
@@ -131,8 +131,8 @@ var DATA = {
       "qty": 2,
       "status": "red",
       "tag": "断货风险",
-      "s35": 24,
-      "woi": 0.42
+      "s35": 23,
+      "woi": 0.43
     },
     {
       "series": "iPhone 17 Pro",
@@ -194,8 +194,8 @@ var DATA = {
       "qty": 1,
       "status": "red",
       "tag": "",
-      "s35": 5,
-      "woi": 1.0
+      "s35": 4,
+      "woi": 1.25
     },
     {
       "series": "iPhone Duo",
@@ -205,6 +205,15 @@ var DATA = {
       "tag": "",
       "s35": 1,
       "woi": 5.0
+    },
+    {
+      "series": "iPhone Duo",
+      "variant": "256GB 星光白色",
+      "qty": 1,
+      "status": "red",
+      "tag": "",
+      "s35": 6,
+      "woi": 0.83
     }
   ],
   "watch": [
@@ -263,6 +272,15 @@ var DATA = {
       "woi": 99.0
     },
     {
+      "series": "Series 12 GPS",
+      "variant": "46mm 黑色 · 黑色  S/M",
+      "qty": 3,
+      "status": "orange",
+      "tag": "",
+      "s35": 0,
+      "woi": 99.0
+    },
+    {
       "series": "Apple Watch Ultra 4",
       "variant": "49mm 黑色 · 半透明黑色海洋",
       "qty": 2,
@@ -306,15 +324,6 @@ var DATA = {
       "tag": "",
       "s35": 1,
       "woi": 10.0
-    },
-    {
-      "series": "Series 12 GPS",
-      "variant": "46mm 黑色 · 黑色  S/M",
-      "qty": 2,
-      "status": "red",
-      "tag": "",
-      "s35": 0,
-      "woi": 99.0
     },
     {
       "series": "SE3 Cell",
@@ -387,27 +396,9 @@ var DATA = {
       "tag": "",
       "s35": 0,
       "woi": 99.0
-    },
-    {
-      "series": "Series 12 GPS",
-      "variant": "42mm 黑色 · 黑色  S/M",
-      "qty": 1,
-      "status": "red",
-      "tag": "",
-      "s35": 1,
-      "woi": 5.0
     }
   ],
   "ipad": [
-    {
-      "series": "iPad Air 11in (8th Gen)",
-      "variant": "256GB 深空灰色",
-      "qty": 3,
-      "status": "orange",
-      "tag": "",
-      "s35": 4,
-      "woi": 3.75
-    },
     {
       "series": "iPad Air 11in (8th Gen)",
       "variant": "128GB 蓝色",
@@ -416,6 +407,15 @@ var DATA = {
       "tag": "",
       "s35": 0,
       "woi": 99.0
+    },
+    {
+      "series": "iPad Air 11in (8th Gen)",
+      "variant": "256GB 深空灰色",
+      "qty": 2,
+      "status": "red",
+      "tag": "",
+      "s35": 5,
+      "woi": 2.0
     },
     {
       "series": "iPad Air 11in (8th Gen)",
@@ -565,15 +565,6 @@ var DATA = {
     },
     {
       "series": "MacBook Air 13",
-      "variant": "16GB+512GB 银色",
-      "qty": 2,
-      "status": "red",
-      "tag": "",
-      "s35": 0,
-      "woi": 99.0
-    },
-    {
-      "series": "MacBook Air 13",
       "variant": "24GB+1TB 银色",
       "qty": 2,
       "status": "red",
@@ -589,6 +580,15 @@ var DATA = {
       "tag": "",
       "s35": 0,
       "woi": 99.0
+    },
+    {
+      "series": "MacBook Neo 13",
+      "variant": "8GB+512GB 银色",
+      "qty": 2,
+      "status": "red",
+      "tag": "",
+      "s35": 1,
+      "woi": 10.0
     },
     {
       "series": "MacBook Air 13",
@@ -664,6 +664,15 @@ var DATA = {
     },
     {
       "series": "MacBook Air 15",
+      "variant": "16GB+512GB 银色",
+      "qty": 1,
+      "status": "red",
+      "tag": "",
+      "s35": 1,
+      "woi": 5.0
+    },
+    {
+      "series": "MacBook Air 15",
       "variant": "24GB+1TB 天蓝色",
       "qty": 1,
       "status": "red",
@@ -690,15 +699,6 @@ var DATA = {
       "woi": 99.0
     },
     {
-      "series": "MacBook Neo 13",
-      "variant": "8GB+512GB 银色",
-      "qty": 1,
-      "status": "red",
-      "tag": "",
-      "s35": 1,
-      "woi": 5.0
-    },
-    {
       "series": "MacBook Pro 13/14 Retina",
       "variant": "16GB, 1TB SSD - 深空黑色 16GB+1TB 深空黑色",
       "qty": 1,
@@ -720,18 +720,18 @@ var DATA = {
   "push": [
     {
       "model": "iPhone 18 Pro Max",
-      "variant": "512GB 勃艮第酒红色",
-      "qty": 8,
-      "s35": 29,
-      "woi": 1.38,
-      "col": "#0051D4"
-    },
-    {
-      "model": "iPhone 18 Pro Max",
       "variant": "256GB 勃艮第酒红色",
       "qty": 7,
       "s35": 28,
       "woi": 1.25,
+      "col": "#0051D4"
+    },
+    {
+      "model": "iPhone 18 Pro Max",
+      "variant": "512GB 勃艮第酒红色",
+      "qty": 7,
+      "s35": 27,
+      "woi": 1.3,
       "col": "#1E8E3E"
     },
     {
@@ -761,17 +761,17 @@ var DATA = {
     {
       "model": "iPhone 18 Pro Max",
       "variant": "256GB 银色",
-      "qty": 22,
-      "s35": 9,
-      "woi": 12.22,
+      "qty": 21,
+      "s35": 10,
+      "woi": 10.5,
       "col": "#00897B"
     },
     {
       "model": "iPhone 18 Pro",
       "variant": "512GB 勃艮第酒红色",
-      "qty": 9,
-      "s35": 7,
-      "woi": 6.43,
+      "qty": 8,
+      "s35": 8,
+      "woi": 5.0,
       "col": "#3949AB"
     },
     {
@@ -788,9 +788,9 @@ var DATA = {
       "model": "iPhone Duo 512GB 星光白色",
       "status": "仅剩2台",
       "sev": "orange",
-      "s35": 24,
-      "woi": 0.42,
-      "action": "35天销24台/WOI0.4, 建议立即补货或转推替代"
+      "s35": 23,
+      "woi": 0.43,
+      "action": "35天销23台/WOI0.4, 建议立即补货或转推替代"
     },
     {
       "model": "iPad (11th Gen) 256GB 银色",
@@ -817,12 +817,20 @@ var DATA = {
       "action": "35天销7台/WOI0.7, 建议立即补货或转推替代"
     },
     {
+      "model": "iPhone Duo 256GB 星光白色",
+      "status": "仅剩1台",
+      "sev": "red",
+      "s35": 6,
+      "woi": 0.83,
+      "action": "35天销6台/WOI0.8, 建议立即补货或转推替代"
+    },
+    {
       "model": "iPhone 18 Pro Max 512GB 黑色",
       "status": "仅剩1台",
       "sev": "red",
-      "s35": 5,
-      "woi": 1.0,
-      "action": "35天销5台/WOI1.0, 建议立即补货或转推替代"
+      "s35": 4,
+      "woi": 1.25,
+      "action": "35天销4台/WOI1.2, 建议立即补货或转推替代"
     },
     {
       "model": "iPad Mini 8 128GB 配标准玻璃 - 午夜色 128GB 午夜色",
@@ -833,20 +841,12 @@ var DATA = {
       "action": "35天销5台/WOI2.0, 建议立即补货或转推替代"
     },
     {
-      "model": "iPhone 18 Pro 512GB 冰川蓝色",
-      "status": "仅剩1台",
-      "sev": "red",
-      "s35": 3,
-      "woi": 1.67,
-      "action": "35天销3台/WOI1.7, 建议立即补货或转推替代"
-    },
-    {
-      "model": "iPad Mini 8 128GB 配标准玻璃 - 星光色 128GB 星光色",
+      "model": "iPad Air 11in (8th Gen) 256GB 深空灰色",
       "status": "仅剩2台",
       "sev": "orange",
-      "s35": 3,
-      "woi": 3.33,
-      "action": "35天销3台/WOI3.3, 建议立即补货或转推替代"
+      "s35": 5,
+      "woi": 2.0,
+      "action": "35天销5台/WOI2.0, 建议立即补货或转推替代"
     }
   ]
 };
